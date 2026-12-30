@@ -53,14 +53,9 @@ static int run(uint32_t word, int how) {
 
 int main(void) {
 #if TG_RADIO_LINK_ANSWER_AT
-#if TG_TUNE_LAYOUT == 2
-    /* Goggles N3: b over movs r0, #6; both become movs r0, #4 */
-    CHECK(TG_RADIO_LINK_ANSWER_STOCK == 0x2006e000 && TG_RADIO_LINK_ANSWER_OURS == 0x20042004);
-#else
     /* one bit of movs r0, #6 before the strb.w it shares the word with */
     CHECK((TG_RADIO_LINK_ANSWER_STOCK & 0xffff) == 0x2006 && (TG_RADIO_LINK_ANSWER_OURS & 0xffff) == 0x2004);
     CHECK((TG_RADIO_LINK_ANSWER_STOCK ^ TG_RADIO_LINK_ANSWER_OURS) == 2);
-#endif
     CHECK(run(TG_RADIO_LINK_ANSWER_STOCK, TAKES) == 0 && g_word == TG_RADIO_LINK_ANSWER_OURS && g_writes == 1);
     CHECK(run(0x12345678, TAKES) == 0 && g_word == 0x12345678 && !g_writes);           /* another firmware: left alone */
     CHECK(run(TG_RADIO_LINK_ANSWER_STOCK, IGNORES) == 0 && g_word == TG_RADIO_LINK_ANSWER_STOCK);
